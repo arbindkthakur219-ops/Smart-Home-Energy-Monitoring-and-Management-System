@@ -1,43 +1,47 @@
+#include "project.h"
 
-#include <stdio.h>
-
-struct Consumption {
-    int applianceID;
-    float power;
-    float hours;
-    float energy;
-};
-
-struct Consumption readings[100];
+Consumption readings[100];
 int readingCount = 0;
 
-// Function to record consumption
-void recordConsumption() {
+void recordConsumption(void) {
+    int id;
+    float power, hours;
+
     if (readingCount >= 100) {
         printf("Reading limit reached!\n");
         return;
     }
 
     printf("Enter Appliance ID: ");
-    scanf("%d", &readings[readingCount].applianceID);
+    if (scanf("%d", &id) != 1 || id <= 0) {
+        printf("Invalid Appliance ID!\n");
+        return;
+    }
 
     printf("Enter Power (Watts): ");
-    scanf("%f", &readings[readingCount].power);
+    if (scanf("%f", &power) != 1 || power <= 0) {
+        printf("Invalid power value!\n");
+        return;
+    }
 
     printf("Enter Usage Hours: ");
-    scanf("%f", &readings[readingCount].hours);
+    if (scanf("%f", &hours) != 1 ||
+        hours <= 0 || hours > 24) {
+        printf("Invalid usage hours! Enter 1 to 24.\n");
+        return;
+    }
 
-    readings[readingCount].energy =
-        (readings[readingCount].power *
-         readings[readingCount].hours) / 1000;
+    readings[readingCount].applianceID = id;
+    readings[readingCount].power = power;
+    readings[readingCount].hours = hours;
+    readings[readingCount].energy = (power * hours) / 1000.0;
 
     readingCount++;
 
     printf("Consumption recorded successfully!\n");
 }
 
-// Function to calculate energy
-float calculateTotalEnergy() {
+float calculateTotalEnergy(void) {
     float total = 0;
     int i;
 
@@ -48,8 +52,7 @@ float calculateTotalEnergy() {
     return total;
 }
 
-// Function to display consumption
-void displayConsumption() {
+void displayConsumption(void) {
     int i;
 
     if (readingCount == 0) {
@@ -60,16 +63,13 @@ void displayConsumption() {
     printf("\n--- Consumption Records ---\n");
 
     for (i = 0; i < readingCount; i++) {
-        printf("Appliance ID: %d\n",
-               readings[i].applianceID);
-
-        printf("Energy Used: %.2f kWh\n",
-               readings[i].energy);
+        printf("\nAppliance ID: %d\n", readings[i].applianceID);
+        printf("Power: %.2f Watts\n", readings[i].power);
+        printf("Usage Hours: %.2f\n", readings[i].hours);
+        printf("Energy Used: %.2f kWh\n", readings[i].energy);
     }
 }
 
-// Function to display total energy
-void showTotalEnergy() {
-    printf("\nTotal Energy: %.2f kWh\n",
-           calculateTotalEnergy());
+void showTotalEnergy(void) {
+    printf("\nTotal Energy: %.2f kWh\n", calculateTotalEnergy());
 }
