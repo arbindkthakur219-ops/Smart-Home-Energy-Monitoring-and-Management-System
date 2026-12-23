@@ -1,238 +1,230 @@
-# SMART HOME ENERGY MONITORING AND MANAGEMENT SYSTEM
+# Smart Home Energy Monitoring and Management System
 
-**Course:** C Programming (U25RCSG01)  
+A modular, menu-driven console application developed in C to simulate household electricity consumption, manage appliances, calculate electricity costs, and generate energy usage reports.
+
+**Course:** C Programming (`U25RCSG01`)  
 **Assignment:** Assignment 2 – C Programming Mini Project  
 **Project Number:** 16  
 **Project Type:** Menu-Driven C Application
 
-## 1. Project Introduction
+---
 
-The Smart Home Energy Monitoring and Management System is a menu-driven C application designed to help households monitor and understand their electricity consumption.
+## Project Overview
 
-The system allows users to register household appliances, record their daily usage, calculate estimated energy consumption and electricity costs, identify high-energy-consuming appliances, and generate energy-saving reports.
+The Smart Home Energy Monitoring and Management System is designed to help users understand and manage household electricity consumption.
 
-The application uses a record-based approach to simulate household electricity monitoring. It demonstrates how programming concepts can be applied to solve a practical problem in everyday life.
+The application allows users to register household appliances, record their energy usage, calculate electricity costs, identify high energy consumption, and generate energy reports through a simple menu-driven interface.
 
-## 2. Problem Statement
+It demonstrates the practical application of C programming concepts in a household energy management system.
 
-Many households are unaware of how much electricity individual appliances consume. People generally receive their electricity bills without having a clear understanding of which appliances contribute most to their total energy consumption.
+## Problem Statement
 
-Excessive use of high-power appliances can increase electricity expenses. Without proper records and analysis, it becomes difficult for households to identify unnecessary electricity usage and make informed decisions about energy conservation.
+Managing household electricity consumption without proper monitoring can make it difficult to understand how much energy appliances consume and how much electricity costs.
 
-Therefore, a simple and efficient system is required to record appliance usage, estimate electricity consumption and cost, identify unusually high consumption, and provide useful energy-saving information.
+This project provides a simple C-based solution to manage appliance details, record electricity consumption, calculate energy costs, and generate reports.
 
-## 3. Proposed Solution
+## Objectives
 
-The proposed system provides a simple computer-based solution using the C programming language.
+- Maintain appliance information.
+- Record electricity consumption based on appliance power and usage hours.
+- Calculate total energy consumption in kilowatt-hours (kWh).
+- Calculate electricity costs using a fixed energy tariff.
+- Identify high energy consumption through alerts.
+- Generate and save energy usage reports.
 
-Users can enter appliance information, including appliance name and rated power, and record the number of hours each appliance is used.
+## Features
 
-The application processes these records to:
+- **Appliance Management:** Add, display, and search for household appliances using their IDs.
+- **Consumption Recording:** Record appliance ID, power rating, and usage hours.
+- **Energy Calculation:** Calculate electricity consumption in kWh.
+- **Energy Cost Analysis:** Calculate electricity costs using a fixed tariff of Rs. 8 per unit.
+- **High Usage Alert:** Display an alert when total recorded energy consumption exceeds 10 kWh.
+- **Consumption Display:** View recorded consumption details, including simulated current.
+- **Energy Report Generation:** Generate reports containing appliance count, total energy, total cost, and high usage alerts.
+- **File Storage:** Save appliance records, consumption readings, and energy reports in text files.
 
-- Calculate electricity consumption in kilowatt-hours (kWh).
-- Estimate electricity costs using a configurable tariff.
-- Identify appliances with unusually high energy consumption.
-- Display consumption summaries.
-- Generate and save energy reports.
+## Working Principle
 
-The system stores information in files so that records and reports can be maintained for future reference.
+The application calculates electricity consumption using the following formulas.
 
-## 4. Project Objectives
+**1. Energy Consumption**
 
-1. To maintain records of household electrical appliances.
-2. To record daily appliance usage hours.
-3. To calculate estimated electricity consumption.
-4. To estimate electricity costs using an electricity tariff.
-5. To identify high-energy-consuming appliances.
-6. To generate energy consumption and cost reports.
-7. To encourage awareness of electricity usage and energy conservation.
-8. To demonstrate important C programming concepts through a practical application.
+Energy (kWh) = Power (W) × Usage Time (Hours) / 1000
 
-## 5. Key Features
+**2. Electricity Cost**
 
-### 5.1 Appliance Management
-- Add new household appliances.
-- Store appliance names and power ratings.
-- Display registered appliances.
-- Search for appliance information.
-
-### 5.2 Consumption Recording
-- Record daily appliance usage hours.
-- Calculate energy consumption for each appliance.
-- Maintain multiple consumption records.
-- Display recorded energy readings.
-
-### 5.3 Energy Cost Analysis
-- Calculate total electricity consumption.
-- Estimate electricity expenses using the configured tariff.
-- Display total estimated electricity cost.
-
-### 5.4 High-Usage Detection and Alerts
-- Set a configurable high-consumption threshold.
-- Identify readings that exceed the threshold.
-- Display the appliance name and consumption reading.
-- Help users identify appliances that need attention.
-
-### 5.5 Energy-Saving Suggestions
-- Identify appliances with high recorded consumption.
-- Suggest reducing unnecessary operating hours.
-- Encourage switching off appliances when not required.
-- Promote responsible electricity usage.
-
-### 5.6 Report Generation
-- Generate a summary of registered appliances.
-- Display total energy consumption.
-- Show estimated electricity costs.
-- Include high-consumption alert information.
-- Export reports into a text file.
-
-## 6. System Working Principle
-
-The system follows a menu-driven approach.
-
-1. The program starts and loads previously saved records.
-2. The main menu is displayed.
-3. The user selects an operation.
-4. The selected module performs the requested task.
-5. The system processes the entered information.
-6. The result is displayed and relevant records are saved.
-7. The program returns to the main menu.
-8. The process continues until the user selects Exit.
-
-## 7. Energy Calculation
-
-**Formula for Energy Consumption:**
-
-Energy (kWh) = Power (W) × Usage Time (Hours) ÷ 1000
-
-**Formula for Estimated Electricity Cost:**
-
-Estimated Cost = Total Energy (kWh) × Electricity Tariff (Rs./kWh)
+Electricity Cost = Total Energy (kWh) × Energy Rate
 
 **Example:**
 
-An electric heater has a rated power of 1500 W and is used for 3 hours.
+For a fan with a power rating of 75 W operating for 4 hours:
 
-Energy = (1500 × 3) ÷ 1000
+- Energy = (75 × 4) / 1000
+- Energy = 0.30 kWh
+- Electricity Rate = Rs. 8 per unit
+- Total Cost = 0.30 × 8 = Rs. 2.40
 
-Energy = 4.5 kWh
+## Main Menu Options
 
-At an illustrative tariff of Rs. 6.50 per kWh:
+The application provides seven main menu options:
 
-Estimated Cost = 4.5 × 6.50
+1. Appliance Management
+2. Record Consumption
+3. Display Consumption
+4. Energy Cost Analysis
+5. Generate Energy Report
+6. Show Total Energy
+7. Exit
 
-Estimated Cost = Rs. 29.25
+## Algorithm
 
-*Note: This is an illustrative calculation, not an actual electricity bill.*
+1. Start the program.
+2. Display the main menu.
+3. Read the user's choice.
+4. Perform the selected operation:
+   - **Choice 1 – Appliance Management:** Add, display, search, and manage appliance information.
+   - **Choice 2 – Record Consumption:** Enter appliance ID, power rating, and usage hours. Calculate energy consumption and save the reading.
+   - **Choice 3 – Display Consumption:** Display recorded consumption details.
+   - **Choice 4 – Energy Cost Analysis:** Calculate total energy cost and check the high usage threshold.
+   - **Choice 5 – Generate Energy Report:** Calculate and save the energy report.
+   - **Choice 6 – Show Total Energy:** Display total recorded energy consumption.
+   - **Choice 7 – Exit:** Terminate the program.
+5. Repeat the menu until the user selects Exit.
+6. Stop.
 
-## 8. Unique Features
-
-1. **Configurable High-Usage Threshold:** Users can set a threshold to identify unusually high energy readings.
-2. **Appliance-Based Alerts:** The system can identify the appliance, usage day and estimated energy consumption associated with a high reading.
-3. **Optional Sensor Information:** A union can store alternative sensor readings, such as temperature or current.
-4. **Energy-Saving Suggestions:** The system provides simple recommendations based on recorded consumption.
-5. **Report Export:** Users can save energy consumption and cost summaries in a text file.
-
-## 9. C Programming Concepts Used
+## C Programming Concepts Used
 
 | C Concept | Implementation |
 |---|---|
-| Arrays | Store appliance details and daily energy readings. |
-| Functions | Divide the application into separate operations. |
-| Pointers | Pass appliance and sensor data to processing functions. |
-| Structures | Define Appliance, SensorReading and EnergyReport. |
-| Union | Store alternative temperature or current readings. |
-| File Handling | Store appliance details, readings and reports using FILE pointers. |
-| static | Maintain the total reading count. |
-| register | Support frequently used reading iteration. |
-| auto | Store temporary calculations. |
-| extern | Share application-wide electricity tariff settings. |
+| **Arrays** | Store multiple appliance details and consumption readings. |
+| **Functions** | Separate operations into functions such as `addAppliance()`, `recordConsumption()`, `calculateEnergyCost()`, and `generateReport()`. |
+| **Pointers** | Pass appliance, consumption, and report data to functions using pointers. |
+| **Structures** | Use `Appliance`, `SensorReading`, and `EnergyReport` to organize related data. |
+| **Union** | Use `SensorData` to store alternative sensor values such as temperature or current. |
+| **File Pointers** | Use `FILE *`, `fopen()`, `fprintf()`, and `fclose()` to save records and reports. |
+| **Storage Classes** | Use `static`, `register`, `auto`, and `extern` in different parts of the program. |
 
-### Mandatory Functions
+## Project Modules
 
-- `addAppliance()`
-- `recordConsumption()`
-- `calculateEnergyCost()`
-- `generateReport()`
+| File Name | Responsibility |
+|---|---|
+| `main.c` | Main menu and integration of all modules. |
+| `project.h` | Header file containing structures, union, constants, and function declarations. |
+| `appliance_module.c` | Appliance registration, display, search, and management. |
+| `consumption_module.c` | Consumption recording, energy calculation, and consumption display. |
+| `analytics_module.c` | Energy cost calculation and high usage alerts. |
+| `report_module.c` | Saving appliance records, consumption records, and generating energy reports. |
 
-## 10. Proposed Project Modules
+## Team Contributions
 
-**Module 1 – Appliance Management**
-- Add appliance information.
-- Display appliance records.
-- Search appliance details.
+| Team Member | Files | Contribution |
+|---|---|---|
+| **Arbind** | `analytics_module.c`, `report_module.c`, `main.c`, `project.h` | Energy cost analysis, report generation, project integration, and header file management. |
+| **Rishal** | `consumption_module.c` | Consumption recording, energy calculation, and consumption display. |
+| **Maheshwar** | `appliance_module.c` | Appliance registration, display, search, and management. |
 
-**Module 2 – Consumption Recording**
-- Record daily usage.
-- Calculate energy consumption.
-- Maintain consumption readings.
+## Project Structure
 
-**Module 3 – Cost Analysis and Alerts**
-- Calculate electricity costs.
-- Identify high-consumption readings.
-- Display energy usage alerts.
+```text
+Smart-Home-Energy-Monitoring/
+│
+├── main.c
+├── project.h
+├── appliance_module.c
+├── consumption_module.c
+├── analytics_module.c
+├── report_module.c
+├── README.md
+│
+└── screenshots/
+    ├── main_menu.png
+    ├── appliance_management.png
+    ├── record_consumption.png
+    ├── display_consumption.png
+    ├── energy_cost_analysis.png
+    └── energy_report.png
+```
 
-**Module 4 – Dashboard and Reports**
-- Display overall consumption summaries.
-- Generate energy reports.
-- Save reports to files.
+## How to Compile and Run
 
-All four modules will be integrated into one working application through a common main menu.
+### Using Dev-C++ 5.11
 
-## 11. Expected Output
+1. Open Dev-C++.
+2. Open the project containing all six source and header files.
+3. Make sure all `.c` files are included in the project.
+4. Select **Execute → Rebuild All**.
+5. Check that there are no compilation errors.
+6. Select **Execute → Run** to start the application.
 
-The application is expected to display:
+### Using GCC
 
-- Registered appliance information.
-- Daily electricity consumption readings.
-- Total energy consumption in kWh.
-- Estimated electricity costs.
-- High-usage alerts.
-- Generated energy reports.
+Compile all source files together:
 
-**Illustrative sample readings:**
+```bash
+gcc main.c appliance_module.c consumption_module.c analytics_module.c report_module.c -o energy_monitor
+```
 
-| Appliance | Power | Usage | Energy |
-|---|---:|---:|---:|
-| Fan | 75 W | 8 hours | 0.600 kWh |
-| Heater | 1500 W | 3 hours | 4.500 kWh |
+Run the application:
 
-If the illustrative alert threshold is 3.00 kWh, the heater reading would trigger a high-usage alert.
+**Windows:**
 
-These are example values for explaining the system, not verified program output.
+```bash
+energy_monitor.exe
+```
 
-## 12. Software and Tools Required
+**Linux / macOS:**
 
-- Programming Language: C
-- IDE: Dev-C++
-- Version Control: Git and GitHub
-- Compiler: GCC or compatible C compiler
-- Documentation: README.md and PowerPoint
-- Operating System: Windows
+```bash
+./energy_monitor
+```
 
-## 13. Project Limitations
+## Output Screenshots
 
-- The current application simulates energy monitoring using manually entered usage information.
-- It does not directly communicate with a real smart electricity meter.
-- Energy costs are estimates based on the configured tariff.
-- The accuracy of results depends on the information entered by the user.
-- Real-time monitoring is not included in the current version.
+The following screenshots demonstrate the working application.
 
-## 14. Future Scope
+| Screenshot | Description |
+|---|---|
+| `main_menu.png` | Displays all available menu options. |
+| `appliance_management.png` | Demonstrates appliance management. |
+| `record_consumption.png` | Shows how energy consumption is recorded. |
+| `display_consumption.png` | Displays recorded consumption details. |
+| `energy_cost_analysis.png` | Shows electricity cost calculation and usage alert. |
+| `energy_report.png` | Displays the generated energy report. |
 
-- Integration with real electricity sensors.
-- Live energy monitoring using IoT devices.
-- Monthly and yearly electricity consumption analysis.
-- Graphical visualization of energy usage.
-- More detailed electricity tariff calculations.
-- Automated notifications for unusual consumption.
+All screenshots are available in the [screenshots folder](screenshots/).
 
-## 15. Conclusion
+## Limitations
 
-The Smart Home Energy Monitoring and Management System provides a practical way to understand household electricity consumption through a C-based application.
+- The application uses simulated consumption data rather than real-time hardware sensors.
+- Previously saved records are not automatically loaded into the program when it restarts.
+- The electricity tariff is fixed at Rs. 8 per unit.
+- The high usage alert threshold is fixed at 10 kWh.
+- Energy-saving recommendations are not currently implemented.
 
-It helps users record appliance usage, estimate electricity costs, identify high-consumption readings and generate useful reports.
+## Future Enhancements
 
-The project also demonstrates the practical implementation of important C programming concepts, including functions, arrays, pointers, structures, unions, file handling and storage classes.
+- Add automatic loading of previously saved records.
+- Integrate real-time electricity monitoring hardware.
+- Allow users to configure electricity tariffs.
+- Add graphical reports and consumption charts.
+- Provide energy-saving recommendations.
 
-Overall, the system aims to improve energy awareness and encourage more responsible electricity usage.
+## Conclusion
+
+The Smart Home Energy Monitoring and Management System demonstrates how C programming concepts can be applied to a practical household electricity management problem.
+
+The project combines modular programming, structures, unions, pointers, arrays, functions, and file handling to manage appliances, record consumption, calculate electricity costs, and generate energy reports.
+
+It provides a foundation for developing more advanced smart energy monitoring applications in the future.
+
+---
+
+## GitHub Repository
+
+**Project Repository:** [Smart Home Energy Monitoring and Management System](https://github.com/arbindkthakur219-ops/Smart-Home-Energy-Monitoring-and-Management-System)
+
+## Team GitHub Profiles
+
+- **Arbind:** [github.com/arbindkthakur219-ops](https://github.com/arbindkthakur219-ops)
+- **Maheshwar:** [github.com/mrahul1811](https://github.com/mrahul1811)
+- **Rishal:** [github.com/rishalyadav](https://github.com/rishalyadav)
