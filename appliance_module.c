@@ -2,21 +2,22 @@
 #include "project.h"
 #include <string.h>
 
-Appliance appliances[100];
+Appliance appliances[MAX_RECORDS];
 int count = 0;
 
-// Add a new appliance
+/* Add a new appliance */
 void addAppliance(void) {
     int id, i;
     float power;
     char name[50];
 
-    if (count >= 100) {
+    if (count >= MAX_RECORDS) {
         printf("Appliance limit reached!\n");
         return;
     }
 
     printf("Enter Appliance ID: ");
+
     if (scanf("%d", &id) != 1 || id <= 0) {
         printf("Invalid Appliance ID!\n");
         return;
@@ -33,6 +34,7 @@ void addAppliance(void) {
     scanf(" %49[^\n]", name);
 
     printf("Enter Power (Watts): ");
+
     if (scanf("%f", &power) != 1 || power <= 0) {
         printf("Invalid power value!\n");
         return;
@@ -42,12 +44,15 @@ void addAppliance(void) {
     strcpy(appliances[count].name, name);
     appliances[count].power = power;
 
+    /* Save appliance information to file */
+    saveApplianceToFile(&appliances[count]);
+
     count++;
 
     printf("Appliance added successfully!\n");
 }
 
-// Display appliances
+/* Display appliances */
 void displayAppliances(void) {
     int i;
 
@@ -66,7 +71,7 @@ void displayAppliances(void) {
     }
 }
 
-// Search appliance
+/* Search appliance */
 void searchAppliance(void) {
     int id, i, found = 0;
 
@@ -92,7 +97,7 @@ void searchAppliance(void) {
     }
 }
 
-// Appliance management menu
+/* Appliance management menu */
 void applianceManagementMenu(void) {
     int choice;
 
@@ -113,18 +118,23 @@ void applianceManagementMenu(void) {
             case 1:
                 addAppliance();
                 break;
+
             case 2:
                 displayAppliances();
                 break;
+
             case 3:
                 searchAppliance();
                 break;
+
             case 4:
                 printf("Exiting Appliance Management.\n");
                 break;
+
             default:
                 printf("Invalid choice!\n");
         }
 
     } while (choice != 4);
 }
+

@@ -1,45 +1,15 @@
 
-#include <stdio.h>
+#include "project.h"
 
-// Functions from appliance_module.c
-void applianceManagementMenu();
-extern int count;
-
-// Functions from consumption_module.c
-void recordConsumption();
-void displayConsumption();
-float calculateTotalEnergy();
-void showTotalEnergy();
-
-// Function from analytics_module.c
-void calculateEnergyCost(float energy);
-
-// Energy Report Structure
-typedef struct {
-    int applianceCount;
-    float totalEnergy;
-    float totalCost;
-    int highUsageCount;
-} EnergyReport;
-
-// Function from report_module.c
-void generateReport(const EnergyReport *report);
-
-// Main Function
-int main() {
-
+int main(void) {
     int choice;
     float energy;
-    float cost;
-
     EnergyReport report;
 
     do {
-
         printf("\n====================================\n");
-        printf("   SMART HOME ENERGY MONITORING\n");
+        printf(" SMART HOME ENERGY MONITORING SYSTEM\n");
         printf("====================================\n");
-
         printf("1. Appliance Management\n");
         printf("2. Record Consumption\n");
         printf("3. Display Consumption\n");
@@ -49,10 +19,13 @@ int main() {
         printf("7. Exit\n");
 
         printf("\nEnter your choice: ");
-        scanf("%d", &choice);
+
+        if (scanf("%d", &choice) != 1) {
+            printf("Invalid input!\n");
+            return 1;
+        }
 
         switch (choice) {
-
             case 1:
                 applianceManagementMenu();
                 break;
@@ -72,12 +45,12 @@ int main() {
 
             case 5:
                 energy = calculateTotalEnergy();
-                cost = energy * 8.0;
 
                 report.applianceCount = count;
                 report.totalEnergy = energy;
-                report.totalCost = cost;
-                report.highUsageCount = (energy > 10) ? 1 : 0;
+                report.totalCost = energy * energyRate;
+                report.highUsageCount =
+                    (energy > HIGH_USAGE_LIMIT) ? 1 : 0;
 
                 generateReport(&report);
                 break;
@@ -87,14 +60,15 @@ int main() {
                 break;
 
             case 7:
-                printf("\nThank you for using the system!\n");
+                printf("Thank you for using the system!\n");
                 break;
 
             default:
-                printf("\nInvalid choice! Please try again.\n");
+                printf("Invalid choice! Please try again.\n");
         }
 
     } while (choice != 7);
 
     return 0;
 }
+
